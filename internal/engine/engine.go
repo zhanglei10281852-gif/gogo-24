@@ -353,7 +353,8 @@ func (e *Engine) buildSummaries(result *CalculationResult) {
 	}
 
 	for _, b := range result.Batches {
-		if b.Status == StatusOK {
+		// Exemption removes the payable obligation, not the regulated gross activity.
+		if b.Status == StatusOK || b.Status == StatusExempt {
 			incSummary(quarterMap, string(b.Quarter), &b)
 			incSummary(categoryMap, b.CategoryName, &b)
 			supplierKey := b.Supplier
