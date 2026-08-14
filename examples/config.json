@@ -1,0 +1,97 @@
+{
+  "hs_code_mapping": {
+    "720711": "iron_steel",
+    "720712": "iron_steel",
+    "720810": "iron_steel",
+    "730110": "iron_steel",
+    "760110": "aluminum",
+    "760120": "aluminum",
+    "760421": "aluminum",
+    "252310": "cement",
+    "252329": "cement",
+    "310210": "fertilizer",
+    "310230": "fertilizer",
+    "271600": "electricity",
+    "280410": "hydrogen",
+    "720610": "iron_steel"
+  },
+  "categories": {
+    "iron_steel": {
+      "name": "钢铁",
+      "emission_factors": {
+        "CN": { "direct": 1.85, "indirect": 0.45 },
+        "IN": { "direct": 2.10, "indirect": 0.55 },
+        "TR": { "direct": 1.70, "indirect": 0.38 },
+        "JP": { "direct": 1.40, "indirect": 0.30 },
+        "KR": { "direct": 1.55, "indirect": 0.35 },
+        "default": { "direct": 1.90, "indirect": 0.50 }
+      },
+      "precursors": [
+        { "hs_code": "720610", "ratio": 0.95 }
+      ]
+    },
+    "aluminum": {
+      "name": "原铝及铝制品",
+      "emission_factors": {
+        "CN": { "direct": 8.20, "indirect": 6.50 },
+        "IN": { "direct": 7.80, "indirect": 7.20 },
+        "AE": { "direct": 8.00, "indirect": 5.80 },
+        "RU": { "direct": 7.50, "indirect": 4.20 },
+        "default": { "direct": 8.00, "indirect": 6.80 }
+      }
+    },
+    "cement": {
+      "name": "水泥",
+      "emission_factors": {
+        "CN": { "direct": 0.72, "indirect": 0.18 },
+        "IN": { "direct": 0.78, "indirect": 0.22 },
+        "TR": { "direct": 0.70, "indirect": 0.20 },
+        "default": { "direct": 0.75, "indirect": 0.20 }
+      }
+    },
+    "fertilizer": {
+      "name": "化肥",
+      "emission_factors": {
+        "CN": { "direct": 1.60, "indirect": 0.80 },
+        "RU": { "direct": 1.40, "indirect": 0.70 },
+        "IN": { "direct": 1.80, "indirect": 0.90 },
+        "default": { "direct": 1.70, "indirect": 0.85 }
+      }
+    },
+    "electricity": {
+      "name": "电力",
+      "emission_factors": {
+        "CN": { "direct": 0.00, "indirect": 0.58 },
+        "IN": { "direct": 0.00, "indirect": 0.70 },
+        "default": { "direct": 0.00, "indirect": 0.60 }
+      }
+    },
+    "hydrogen": {
+      "name": "氢",
+      "emission_factors": {
+        "CN": { "direct": 9.50, "indirect": 3.20 },
+        "DE": { "direct": 2.80, "indirect": 1.10 },
+        "default": { "direct": 10.00, "indirect": 3.50 }
+      }
+    }
+  },
+  "free_allocation_rate": 0.40,
+  "carbon_prices": {
+    "Q1": 68.50,
+    "Q2": 72.30,
+    "Q3": 75.80,
+    "Q4": 79.20
+  },
+  "exchange_rates": {
+    "EUR": 1.00,
+    "USD": 0.92,
+    "CNY": 0.128,
+    "INR": 0.011,
+    "TRY": 0.031,
+    "JPY": 0.0058,
+    "KRW": 0.00068,
+    "AED": 0.25,
+    "RUB": 0.0102
+  },
+  "exemption_threshold": 150.0
+}

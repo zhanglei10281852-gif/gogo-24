@@ -1,0 +1,32 @@
+[
+  {
+    "batch_id": "B2026-0001",
+    "hs_code": "720711",
+    "weight_tonnes": 250.5,
+    "origin_country": "CN",
+    "importer": "IMPORT-EU-001",
+    "declaration_date": "2026-01-15",
+    "supplier": "Baosteel Group"
+  },
+  {
+    "batch_id": "B2026-0002",
+    "hs_code": "720712",
+    "weight_tonnes": 180,
+    "origin_country": "CN",
+    "measured_intensity": 2.15,
+    "paid_carbon_amount": 85000,
+    "paid_carbon_currency": "CNY",
+    "importer": "IMPORT-EU-001",
+    "declaration_date": "2026-02-20",
+    "supplier": "Baosteel Group"
+  },
+  {
+    "batch_id": "B2026-0010",
+    "hs_code": "847130",
+    "weight_tonnes": 45,
+    "origin_country": "CN",
+    "importer": "IMPORT-EU-004",
+    "declaration_date": "2026-06-15",
+    "supplier": "Dell China"
+  }
+]
