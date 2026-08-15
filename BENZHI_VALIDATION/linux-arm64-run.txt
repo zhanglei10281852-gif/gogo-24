@@ -1,0 +1,79 @@
+Go result repository container validation
+task_id: 24
+task_type: diagnosis
+platform: linux/arm64
+image: gomark-task-24-arm64:594352b8a0e2
+started_at: 2026-08-15T02:32:56.042Z
+finished_at: 2026-08-15T02:37:24.668Z
+status: pass
+
+===== command 1 =====
+phase: health_run
+$ docker run --rm --network none --platform linux/arm64 -e GOTOOLCHAIN=local -e GOPROXY=off -e GOSUMDB=off gomark-task-24-arm64:594352b8a0e2 bash -c set -euo pipefail
+cd '/app'
+package_name="$(GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go list -f '{{.Name}}' . 2>/dev/null || true)"
+if [ "$package_name" = "main" ]; then
+  echo "$ go run ."
+  rm -f '/tmp/gomark-go-run-0.log'
+  GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go run . >'/tmp/gomark-go-run-0.log' 2>&1 &
+  run_pid=$!
+  sleep 5
+  if kill -0 "$run_pid" 2>/dev/null; then
+    cat '/tmp/gomark-go-run-0.log'
+    kill -TERM "$run_pid" 2>/dev/null || true
+    wait "$run_pid" 2>/dev/null || true
+    echo "go run . started successfully and stayed running for 5 seconds"
+  else
+    set +e
+    wait "$run_pid"
+    run_status=$?
+    set -e
+    cat '/tmp/gomark-go-run-0.log'
+    if [ "$run_status" -ne 0 ]; then
+      if grep -Eiq '^(Usage of |usage[[:space:]]*:|用法[[:space:]]*[:：])' '/tmp/gomark-go-run-0.log' && grep -q '^exit status 2$' '/tmp/gomark-go-run-0.log'; then
+        echo "go run . reached standard CLI usage because required arguments were omitted"
+      else
+        exit "$run_status"
+      fi
+    else
+      echo "go run . completed successfully"
+    fi
+  fi
+else
+  echo "module . is not a runnable root main package; go run skipped"
+fi
+cwd: E:\gomark\tmp\task-package-24-213c9264-b15b-44a3-beec-11e2c9528186\source
+actual_exit: 0
+--- stdout ---
+$ go run .
+CBAMcalc - 欧盟碳边境调节机制(CBAM)合规碳关税离线计算器
+
+用法: cbamcalc --config <config.json> --declarations <declarations.(csv|json)> [选项]
+
+选项:
+  -c string
+    	配置文件路径 (JSON) [必填] (短格式)
+  -config string
+    	配置文件路径 (JSON) [必填]
+  -d string
+    	进口申报清单路径 (CSV 或 JSON) [必填] (短格式)
+  -declarations string
+    	进口申报清单路径 (CSV 或 JSON) [必填]
+  -format string
+    	输出格式: text 或 json (default "text")
+  -o string
+    	输出文件路径 (短格式)
+  -output string
+    	输出文件路径 (默认输出到标准输出)
+  -s	严格模式 (短格式)
+  -strict
+    	严格模式：关键数据缺失时以非零退出码退出
+
+示例:
+  cbamcalc -c examples/config.json -d examples/declarations.csv
+  cbamcalc -c cfg.json -d decl.json --format json --strict -o result.json
+exit status 2
+go run . reached standard CLI usage because required arguments were omitted
+
+--- stderr ---
+

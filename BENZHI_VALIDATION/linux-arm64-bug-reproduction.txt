@@ -1,0 +1,308 @@
+Go result repository container validation
+task_id: 24
+task_type: diagnosis
+platform: linux/arm64
+image: gomark-task-24-arm64-parent:594352b8a0e2
+started_at: 2026-08-15T02:32:56.042Z
+finished_at: 2026-08-15T02:37:24.668Z
+status: pass
+verification_1: expected_exit=1; actual_exit=1; matched=true; command=go test ./internal/engine ./internal/report -run "^(TestCalculateGrossSummariesIncludeExemptBatches|TestRenderJSONUsesGrossComplianceSummaries|TestRenderTextUsesGrossComplianceSummaries)$" -count=1 -v
+
+===== command 1 =====
+phase: bug_reproduction
+$ docker run --rm --network none --platform linux/arm64 --mount type=bind,source=E:\gomark\tmp\task-package-24-213c9264-b15b-44a3-beec-11e2c9528186\trusted-test.patch,target=/tmp/gomark-trusted-test.patch,readonly -e GOTOOLCHAIN=local -e GOPROXY=off -e GOSUMDB=off gomark-task-24-arm64-parent:594352b8a0e2 bash -c set -o pipefail
+git apply --check /tmp/gomark-trusted-test.patch >/dev/null || exit 97
+git apply /tmp/gomark-trusted-test.patch >/dev/null || exit 98
+cd '/app'
+echo "$ go test ./internal/engine ./internal/report -run \"^(TestCalculateGrossSummariesIncludeExemptBatches|TestRenderJSONUsesGrossComplianceSummaries|TestRenderTextUsesGrossComplianceSummaries)$\" -count=1 -v"
+go test ./internal/engine ./internal/report -run "^(TestCalculateGrossSummariesIncludeExemptBatches|TestRenderJSONUsesGrossComplianceSummaries|TestRenderTextUsesGrossComplianceSummaries)$" -count=1 -v
+cwd: E:\gomark\tmp\task-package-24-213c9264-b15b-44a3-beec-11e2c9528186\parent-source
+actual_exit: 1
+--- stdout ---
+$ go test ./internal/engine ./internal/report -run "^(TestCalculateGrossSummariesIncludeExemptBatches|TestRenderJSONUsesGrossComplianceSummaries|TestRenderTextUsesGrossComplianceSummaries)$" -count=1 -v
+=== RUN   TestCalculateGrossSummariesIncludeExemptBatches
+    summary_public_test.go:94: unexpected summary {GroupKey: BatchCount:1 TotalWeight:60 TotalEmission:120 TotalPayable:90 TotalCost:9000}; want count=2 weight=80.0 emission=180.0 payable=90.0 cost=9000.0
+--- FAIL: TestCalculateGrossSummariesIncludeExemptBatches (0.02s)
+FAIL
+FAIL	cbamcalc/internal/engine	0.209s
+=== RUN   TestRenderJSONUsesGrossComplianceSummaries
+    report_public_test.go:73: JSON totals do not use gross compliance scope: {GroupKey: BatchCount:1 TotalWeight:60 TotalEmission:120 TotalPayable:90 TotalCost:9000}
+--- FAIL: TestRenderJSONUsesGrossComplianceSummaries (0.06s)
+=== RUN   TestRenderTextUsesGrossComplianceSummaries
+    report_public_test.go:108: text report missing "有效批次数:          2"
+        ============================================================
+              CBAM 碳边境调节机制合规计算报告
+        ============================================================
+        
+        【计算错误】
+          ✗ [ERROR-1] no default emission factor for category no_factor country US
+        
+        免费配额折减比例: 25.00%
+        小规模豁免阈值:   50.0000 吨/年·进口商
+        
+        ------------------ 总体汇总 ------------------
+        有效批次数:          1
+        总进口重量:          60.0000 吨
+        总嵌入碳排放:        120.0000 吨CO2e
+        应缴碳排放总量:      90.0000 吨CO2e
+        应缴碳关税总额:      9000.00 EUR
+        
+        ------------------ 按季度汇总 ------------------
+        季度       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------
+        Q1       1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按商品类别汇总 ------------------
+        类别                   批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------------------
+        Metals               1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按供应商汇总 ------------------
+        供应商                       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ---------------------------------------------------------------------------------------
+        Supplier A                1          60.0000            120.0000           9000.00        
+        
+        ------------------ 批次明细 ------------------
+        批次号          HS编码         状态         类别/备注                原产国          季度       嵌入排放(t)        应缴排放(t)        成本(EUR)      来源
+        --------------------------------------------------------------------------------------------------------------------------------------------
+        ERROR-1      200          error      no default emissio…  US           Q4       0.0000         0.0000         0.00         
+        EXCLUDED-1   999          excluded   HS code 999 not in…  DE                    0.0000         0.0000         0.00         
+        EXEMPT-1     100          exempt     importer yearly to…  DE           Q2       60.0000        0.0000         0.00         实测
+            └ importer yearly total 20.0000 tonnes below threshold 50.0000 tonnes
+        OK-1         100          ok         Metals               DE           Q1       120.0000       90.0000        9000.00      实测
+        
+        ============================================================
+        报告结束
+        ============================================================
+    report_public_test.go:108: text report missing "总进口重量:          80.0000 吨"
+        ============================================================
+              CBAM 碳边境调节机制合规计算报告
+        ============================================================
+        
+        【计算错误】
+          ✗ [ERROR-1] no default emission factor for category no_factor country US
+        
+        免费配额折减比例: 25.00%
+        小规模豁免阈值:   50.0000 吨/年·进口商
+        
+        ------------------ 总体汇总 ------------------
+        有效批次数:          1
+        总进口重量:          60.0000 吨
+        总嵌入碳排放:        120.0000 吨CO2e
+        应缴碳排放总量:      90.0000 吨CO2e
+        应缴碳关税总额:      9000.00 EUR
+        
+        ------------------ 按季度汇总 ------------------
+        季度       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------
+        Q1       1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按商品类别汇总 ------------------
+        类别                   批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------------------
+        Metals               1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按供应商汇总 ------------------
+        供应商                       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ---------------------------------------------------------------------------------------
+        Supplier A                1          60.0000            120.0000           9000.00        
+        
+        ------------------ 批次明细 ------------------
+        批次号          HS编码         状态         类别/备注                原产国          季度       嵌入排放(t)        应缴排放(t)        成本(EUR)      来源
+        --------------------------------------------------------------------------------------------------------------------------------------------
+        ERROR-1      200          error      no default emissio…  US           Q4       0.0000         0.0000         0.00         
+        EXCLUDED-1   999          excluded   HS code 999 not in…  DE                    0.0000         0.0000         0.00         
+        EXEMPT-1     100          exempt     importer yearly to…  DE           Q2       60.0000        0.0000         0.00         实测
+            └ importer yearly total 20.0000 tonnes below threshold 50.0000 tonnes
+        OK-1         100          ok         Metals               DE           Q1       120.0000       90.0000        9000.00      实测
+        
+        ============================================================
+        报告结束
+        ============================================================
+    report_public_test.go:108: text report missing "总嵌入碳排放:        180.0000 吨CO2e"
+        ============================================================
+              CBAM 碳边境调节机制合规计算报告
+        ============================================================
+        
+        【计算错误】
+          ✗ [ERROR-1] no default emission factor for category no_factor country US
+        
+        免费配额折减比例: 25.00%
+        小规模豁免阈值:   50.0000 吨/年·进口商
+        
+        ------------------ 总体汇总 ------------------
+        有效批次数:          1
+        总进口重量:          60.0000 吨
+        总嵌入碳排放:        120.0000 吨CO2e
+        应缴碳排放总量:      90.0000 吨CO2e
+        应缴碳关税总额:      9000.00 EUR
+        
+        ------------------ 按季度汇总 ------------------
+        季度       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------
+        Q1       1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按商品类别汇总 ------------------
+        类别                   批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------------------
+        Metals               1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按供应商汇总 ------------------
+        供应商                       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ---------------------------------------------------------------------------------------
+        Supplier A                1          60.0000            120.0000           9000.00        
+        
+        ------------------ 批次明细 ------------------
+        批次号          HS编码         状态         类别/备注                原产国          季度       嵌入排放(t)        应缴排放(t)        成本(EUR)      来源
+        --------------------------------------------------------------------------------------------------------------------------------------------
+        ERROR-1      200          error      no default emissio…  US           Q4       0.0000         0.0000         0.00         
+        EXCLUDED-1   999          excluded   HS code 999 not in…  DE                    0.0000         0.0000         0.00         
+        EXEMPT-1     100          exempt     importer yearly to…  DE           Q2       60.0000        0.0000         0.00         实测
+            └ importer yearly total 20.0000 tonnes below threshold 50.0000 tonnes
+        OK-1         100          ok         Metals               DE           Q1       120.0000       90.0000        9000.00      实测
+        
+        ============================================================
+        报告结束
+        ============================================================
+    report_public_test.go:108: text report missing "Q2       1          20.0000"
+        ============================================================
+              CBAM 碳边境调节机制合规计算报告
+        ============================================================
+        
+        【计算错误】
+          ✗ [ERROR-1] no default emission factor for category no_factor country US
+        
+        免费配额折减比例: 25.00%
+        小规模豁免阈值:   50.0000 吨/年·进口商
+        
+        ------------------ 总体汇总 ------------------
+        有效批次数:          1
+        总进口重量:          60.0000 吨
+        总嵌入碳排放:        120.0000 吨CO2e
+        应缴碳排放总量:      90.0000 吨CO2e
+        应缴碳关税总额:      9000.00 EUR
+        
+        ------------------ 按季度汇总 ------------------
+        季度       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------
+        Q1       1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按商品类别汇总 ------------------
+        类别                   批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------------------
+        Metals               1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按供应商汇总 ------------------
+        供应商                       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ---------------------------------------------------------------------------------------
+        Supplier A                1          60.0000            120.0000           9000.00        
+        
+        ------------------ 批次明细 ------------------
+        批次号          HS编码         状态         类别/备注                原产国          季度       嵌入排放(t)        应缴排放(t)        成本(EUR)      来源
+        --------------------------------------------------------------------------------------------------------------------------------------------
+        ERROR-1      200          error      no default emissio…  US           Q4       0.0000         0.0000         0.00         
+        EXCLUDED-1   999          excluded   HS code 999 not in…  DE                    0.0000         0.0000         0.00         
+        EXEMPT-1     100          exempt     importer yearly to…  DE           Q2       60.0000        0.0000         0.00         实测
+            └ importer yearly total 20.0000 tonnes below threshold 50.0000 tonnes
+        OK-1         100          ok         Metals               DE           Q1       120.0000       90.0000        9000.00      实测
+        
+        ============================================================
+        报告结束
+        ============================================================
+    report_public_test.go:108: text report missing "Metals               2          80.0000"
+        ============================================================
+              CBAM 碳边境调节机制合规计算报告
+        ============================================================
+        
+        【计算错误】
+          ✗ [ERROR-1] no default emission factor for category no_factor country US
+        
+        免费配额折减比例: 25.00%
+        小规模豁免阈值:   50.0000 吨/年·进口商
+        
+        ------------------ 总体汇总 ------------------
+        有效批次数:          1
+        总进口重量:          60.0000 吨
+        总嵌入碳排放:        120.0000 吨CO2e
+        应缴碳排放总量:      90.0000 吨CO2e
+        应缴碳关税总额:      9000.00 EUR
+        
+        ------------------ 按季度汇总 ------------------
+        季度       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------
+        Q1       1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按商品类别汇总 ------------------
+        类别                   批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------------------
+        Metals               1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按供应商汇总 ------------------
+        供应商                       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ---------------------------------------------------------------------------------------
+        Supplier A                1          60.0000            120.0000           9000.00        
+        
+        ------------------ 批次明细 ------------------
+        批次号          HS编码         状态         类别/备注                原产国          季度       嵌入排放(t)        应缴排放(t)        成本(EUR)      来源
+        --------------------------------------------------------------------------------------------------------------------------------------------
+        ERROR-1      200          error      no default emissio…  US           Q4       0.0000         0.0000         0.00         
+        EXCLUDED-1   999          excluded   HS code 999 not in…  DE                    0.0000         0.0000         0.00         
+        EXEMPT-1     100          exempt     importer yearly to…  DE           Q2       60.0000        0.0000         0.00         实测
+            └ importer yearly total 20.0000 tonnes below threshold 50.0000 tonnes
+        OK-1         100          ok         Metals               DE           Q1       120.0000       90.0000        9000.00      实测
+        
+        ============================================================
+        报告结束
+        ============================================================
+    report_public_test.go:108: text report missing "Supplier B                1          20.0000"
+        ============================================================
+              CBAM 碳边境调节机制合规计算报告
+        ============================================================
+        
+        【计算错误】
+          ✗ [ERROR-1] no default emission factor for category no_factor country US
+        
+        免费配额折减比例: 25.00%
+        小规模豁免阈值:   50.0000 吨/年·进口商
+        
+        ------------------ 总体汇总 ------------------
+        有效批次数:          1
+        总进口重量:          60.0000 吨
+        总嵌入碳排放:        120.0000 吨CO2e
+        应缴碳排放总量:      90.0000 吨CO2e
+        应缴碳关税总额:      9000.00 EUR
+        
+        ------------------ 按季度汇总 ------------------
+        季度       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------
+        Q1       1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按商品类别汇总 ------------------
+        类别                   批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ----------------------------------------------------------------------------------
+        Metals               1          60.0000            120.0000           9000.00        
+        
+        ------------------ 按供应商汇总 ------------------
+        供应商                       批次数        总重量(吨)             嵌入排放(tCO2e)        成本(EUR)        
+        ---------------------------------------------------------------------------------------
+        Supplier A                1          60.0000            120.0000           9000.00        
+        
+        ------------------ 批次明细 ------------------
+        批次号          HS编码         状态         类别/备注                原产国          季度       嵌入排放(t)        应缴排放(t)        成本(EUR)      来源
+        --------------------------------------------------------------------------------------------------------------------------------------------
+        ERROR-1      200          error      no default emissio…  US           Q4       0.0000         0.0000         0.00         
+        EXCLUDED-1   999          excluded   HS code 999 not in…  DE                    0.0000         0.0000         0.00         
+        EXEMPT-1     100          exempt     importer yearly to…  DE           Q2       60.0000        0.0000         0.00         实测
+            └ importer yearly total 20.0000 tonnes below threshold 50.0000 tonnes
+        OK-1         100          ok         Metals               DE           Q1       120.0000       90.0000        9000.00      实测
+        
+        ============================================================
+        报告结束
+        ============================================================
+--- FAIL: TestRenderTextUsesGrossComplianceSummaries (0.01s)
+FAIL
+FAIL	cbamcalc/internal/report	0.252s
+FAIL
+
+--- stderr ---
+
